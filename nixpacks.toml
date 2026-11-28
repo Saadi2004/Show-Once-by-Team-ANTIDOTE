@@ -2,7 +2,7 @@
 nixPkgs = ['nodejs_22', 'ffmpeg']
 
 [phases.install]
-cmds = ['npm install --no-audit --no-fund']
+cmds = ['npm install --no-audit --no-fund --legacy-peer-deps']
 
 [phases.build]
 cmds = ['npm run build']
