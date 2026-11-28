@@ -1,0 +1,143 @@
+{
+  "id": "guide-b422456ecf406c79",
+  "video_hash": "b422456ecf406c79",
+  "title": "How to Make Frothy Hot Coffee",
+  "description": "Step-by-step instructions to prepare a frothy cup of instant coffee using coffee powder, powdered sugar, hot water, a handheld frother, and hot milk.",
+  "tools": [
+    "Coffee mug",
+    "Spoon",
+    "Small glass",
+    "Handheld electric frother",
+    "Glass bottle"
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "title": "Add coffee powder",
+      "description": "Add 1 tablespoon of instant coffee powder into the empty coffee mug using a spoon.",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "frame_timestamp": 0.5,
+      "tools": [
+        "Coffee mug",
+        "Spoon"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "One tablespoon of brown coffee powder sits at the bottom of the mug.",
+      "yes_no_check": "Is there coffee powder at the bottom of the mug?",
+      "critical": true,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_1.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_1.jpg"
+    },
+    {
+      "number": 2,
+      "title": "Add powdered sugar",
+      "description": "Add 1 tablespoon of powdered sugar into the mug on top of the coffee powder using a spoon.",
+      "start_time": 1.0,
+      "end_time": 2.0,
+      "frame_timestamp": 1.5,
+      "tools": [
+        "Coffee mug",
+        "Spoon"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "White powdered sugar rests on top of the coffee powder in the mug.",
+      "yes_no_check": "Is white powdered sugar visible on top of the coffee powder?",
+      "critical": false,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_2.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_2.jpg"
+    },
+    {
+      "number": 3,
+      "title": "Add hot water",
+      "description": "Pour 2 tablespoons of hot water from a small glass into the mug over the coffee powder and sugar.",
+      "start_time": 2.0,
+      "end_time": 3.0,
+      "frame_timestamp": 2.5,
+      "tools": [
+        "Coffee mug",
+        "Small glass"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "Clear hot water wets and begins dissolving the coffee powder and sugar in the mug.",
+      "yes_no_check": "Has hot water been poured over the coffee powder and sugar?",
+      "critical": true,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_3.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_3.jpg"
+    },
+    {
+      "number": 4,
+      "title": "Froth the coffee mixture",
+      "description": "Use a handheld electric frother to whip the coffee, sugar, and hot water mixture until it turns light brown, thick, and foamy.",
+      "start_time": 3.0,
+      "end_time": 6.0,
+      "frame_timestamp": 5.0,
+      "tools": [
+        "Coffee mug",
+        "Handheld electric frother"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "The mixture in the mug is pale brown, smooth, and thick with fine foam.",
+      "yes_no_check": "Is the coffee mixture light brown and foamy?",
+      "critical": true,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_4.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_4.jpg"
+    },
+    {
+      "number": 5,
+      "title": "Pour hot milk",
+      "description": "Pour hot frothed milk from a glass bottle into the mug over the whipped coffee base until the mug is full.",
+      "start_time": 6.0,
+      "end_time": 8.0,
+      "frame_timestamp": 7.0,
+      "tools": [
+        "Coffee mug",
+        "Glass bottle"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "White milk foam sits in the center surrounded by light brown coffee foam, filling the mug.",
+      "yes_no_check": "Is the mug filled with hot milk and foam?",
+      "critical": true,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_5.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_5.jpg"
+    },
+    {
+      "number": 6,
+      "title": "Stir to combine",
+      "description": "Gently stir the coffee and milk together with a spoon until evenly blended with a creamy foam layer on top.",
+      "start_time": 8.0,
+      "end_time": 10.251,
+      "frame_timestamp": 9.5,
+      "tools": [
+        "Coffee mug",
+        "Spoon"
+      ],
+      "spoken_cue": "",
+      "done_looks_like": "The drink is a uniform creamy light brown color topped with smooth foam.",
+      "yes_no_check": "Are the coffee and milk smoothly blended with foam on top?",
+      "critical": false,
+      "confidence": "high",
+      "uncertainty_note": "",
+      "frame_path": "/app/applet/generated/guides/guide-b422456ecf406c79/frames/step_6.jpg",
+      "frame_url": "/generated/guides/guide-b422456ecf406c79/frames/step_6.jpg"
+    }
+  ],
+  "video_path": "/app/applet/generated/guides/guide-b422456ecf406c79/video.mp4",
+  "video_url": "/generated/guides/guide-b422456ecf406c79/video.mp4",
+  "duration_seconds": 10.251,
+  "reviewed_by_manager": true,
+  "sanity_warnings": [],
+  "created_at": "2026-11-27T19:09:40.029345+00:00",
+  "updated_at": "2026-11-27T19:11:55.056712+00:00",
+  "is_demo": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Show Once",
+  "description": "Turn a video of a task into a step-by-step training guide, then check if a new worker did it right.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

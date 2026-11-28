@@ -1,0 +1,11 @@
+You are looking at one single frame extracted from a worker's video.
+
+Step: {step_title}
+Yes/No question: {yes_no_check}
+
+Rule: If the image is blurry, blocked, or does not show the relevant area, answer "unclear". Do not guess.
+
+Return JSON only with:
+- "answer": "yes", "no", or "unclear"
+- "confidence": "high", "medium", or "low"
+- "reason": one short sentence explaining what is visible in this frame.

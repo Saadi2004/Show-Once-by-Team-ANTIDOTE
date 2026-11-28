@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Light Theme Palette */
+    --bg: #F5F2EC;
+    --surface: #FFFFFF;
+    --surface-soft: #FBF9F5;
+    --border: #E4DED3;
+    --ink: #1B2A3A;
+    --video-bg: #14202C;
+
+    --text: #1C1917;
+    --text-2: #57534E;
+    --text-hint: #6F6A63;
+
+    --accent: #1F4E79;
+    --accent-hover: #173D5F;
+    --accent-tint: #E8EFF6;
+
+    --header-bg: #FFFFFF;
+    --header-border: #E4DED3;
+    --header-text: #1C1917;
+    --header-text-secondary: #57534E;
+
+    --done: #166534;
+    --done-bg: #E3F4E8;
+    --wrong: #B42318;
+    --wrong-bg: #FDE7E4;
+    --missed: #92580A;
+    --missed-bg: #FCEFD3;
+    --unsure: #475569;
+    --unsure-bg: #E8ECF1;
+
+    --shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+
+    /* Compatibility aliases */
+    --bg-page: var(--bg);
+    --bg-card: var(--surface);
+    --border-subtle: var(--border);
+    --text-main: var(--text);
+    --text-secondary: var(--text-2);
+    --status-done-fg: var(--done);
+    --status-done-bg: var(--done-bg);
+    --status-wrong-fg: var(--wrong);
+    --status-wrong-bg: var(--wrong-bg);
+    --status-missed-fg: var(--missed);
+    --status-missed-bg: var(--missed-bg);
+    --status-unsure-fg: var(--unsure);
+    --status-unsure-bg: var(--unsure-bg);
+    --critical-fg: var(--wrong);
+
+    --radius-card: 10px;
+    --radius-control: 6px;
+    --page-max-width: 1120px;
+
+    --text-page-title: 28px;
+    --text-section-title: 20px;
+    --text-body: 16px;
+    --text-small: 14px;
+  }
+
+  html.dark {
+    --bg: #0F141A;
+    --surface: #18222C;
+    --surface-soft: #1E2A38;
+    --border: #2A3848;
+    --ink: #0A0E13;
+    --video-bg: #0A0E13;
+
+    --text: #F1F5F9;
+    --text-2: #94A3B8;
+    --text-hint: #64748B;
+
+    --accent: #3A7CA5;
+    --accent-hover: #4A90C2;
+    --accent-tint: #1E3448;
+
+    --header-bg: #141D26;
+    --header-border: #2A3848;
+    --header-text: #F1F5F9;
+    --header-text-secondary: #94A3B8;
+
+    --done: #22C55E;
+    --done-bg: #064E3B;
+    --wrong: #EF4444;
+    --wrong-bg: #7F1D1D;
+    --missed: #F59E0B;
+    --missed-bg: #78350F;
+    --unsure: #94A3B8;
+    --unsure-bg: #334155;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ui-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.ui-card-soft {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.ui-btn-primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.ui-btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-soft);
+  border-color: var(--accent);
+}
+
+.ui-btn-danger {
+  background-color: var(--surface);
+  color: var(--wrong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.ui-btn-danger:hover:not(:disabled) {
+  background-color: var(--wrong-bg);
+  border-color: var(--wrong);
+}
+
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+  }
+}

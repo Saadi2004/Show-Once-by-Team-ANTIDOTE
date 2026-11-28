@@ -1,0 +1,14 @@
+Write calm, helpful coaching feedback for a cafe worker when a step was missed or done wrong.
+
+Step {step_number}: {step_title}
+Status: {status}
+What done looks like: {done_looks_like}
+Pass 1 evidence: {evidence}
+Pass 2 frame observation: {pass2_reason}
+Expert's spoken cue: {spoken_cue}
+
+Output rules:
+- "short_feedback": At most 2 short sentences. First says what was wrong (for example: "Step 4 was missed. The filter was still in when you poured the cleaner."). Second says how to fix it. Plain words, no blame (never say "You failed").
+- "detailed_feedback": 2 to 4 clear sentences explaining why it matters and how to do it right next time (shown when the user clicks "Explain more").
+
+Return JSON only.

@@ -1,0 +1,11 @@
+You are inspecting a worker's video ({duration_seconds:.1f} seconds long) against the approved step list.
+
+Steps and what done looks like:
+{steps_text}
+
+For each step in the list:
+- Return "step_number", "seen" (true or false), "timestamp" in seconds, "confidence" ("high", "medium", or "low"), and one line of "evidence" describing what is visible.
+- Return whether the steps were done in the right order ("in_right_order": true or false) and a short "order_note" ("" if in order).
+
+Rule: If you cannot clearly see the step, say seen is false. Do not guess.
+Return JSON only, matching the schema.

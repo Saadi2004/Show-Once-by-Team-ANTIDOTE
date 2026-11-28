@@ -1,0 +1,15 @@
+You are writing a work instruction from a video of a person doing a task. Use both what you see and what the person says.
+
+Video duration: {duration_seconds:.1f} seconds.
+
+Rules:
+- Only describe what is visible or said. Do not invent quantities, temperatures, brands, or techniques you cannot see.
+- Return steps in the order they happen, with start_time, end_time, and frame_timestamp in seconds (between 0 and {duration_seconds:.1f}).
+- Merge repeated or continuous actions into one step.
+- Set frame_timestamp to the clearest moment in the step showing the finished action or key state.
+- For each step, write "done_looks_like": one visible result that a single photo could show.
+- For each step, write "yes_no_check": one question about that photo that can be answered yes or no.
+- Mark "critical" true if skipping the step could break something, hurt someone, or ruin the result.
+- Include "spoken_cue": what the expert said during this step (or "" if silent).
+- If you are unsure about a step, set confidence to "low" and explain in "uncertainty_note" (otherwise "").
+- Return JSON only, matching the schema.

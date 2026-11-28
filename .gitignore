@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+generated/*
+!generated/guides/
+generated/guides/*
+!generated/guides/guide-b422456ecf406c79/
+generated/guides/guide-b422456ecf406c79/*
+!generated/guides/guide-b422456ecf406c79/guide.json
+.venv/
+__pycache__/
+*.pyc
