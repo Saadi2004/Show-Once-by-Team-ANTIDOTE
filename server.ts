@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { GoogleGenAI, Type } from '@google/genai';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import multer from 'multer';
-import { createServer as createViteServer, type ViteDevServer } from 'vite';
+import type { ViteDevServer } from 'vite';
 import { z } from 'zod';
 import { buildCheckPdfBuffer, buildGuidePdfBuffer } from './serverPdf.ts';
 import type {
@@ -32,10 +32,13 @@ const MAX_VIDEO_SECONDS = 30;
 const MAX_VIDEO_MB = 100;
 
 const ROOT_DIR = process.cwd();
-const GENERATED_DIR = path.join(ROOT_DIR, 'generated');
-const GUIDES_DIR = path.join(ROOT_DIR, 'generated', 'guides');
-const RESULTS_DIR = path.join(ROOT_DIR, 'generated', 'results');
-const TMP_DIR = path.join(ROOT_DIR, 'generated', 'tmp');
+const DEFAULT_GENERATED_DIR = path.join(ROOT_DIR, 'generated');
+const GENERATED_DIR = process.env.DATA_DIR?.trim()
+  ? path.resolve(process.env.DATA_DIR.trim())
+  : DEFAULT_GENERATED_DIR;
+const GUIDES_DIR = path.join(GENERATED_DIR, 'guides');
+const RESULTS_DIR = path.join(GENERATED_DIR, 'results');
+const TMP_DIR = path.join(GENERATED_DIR, 'tmp');
 const PROGRESS_FILE = path.join(GENERATED_DIR, 'learning_progress.json');
 const DEMO_GUIDE_ID = 'guide-b422456ecf406c79';
 const DEMO_SOURCE_VIDEO = path.join(
@@ -90,7 +93,8 @@ function toDiskPath(rawPath?: string | null): string | undefined {
   const cleanRaw = rawPath.split('?')[0];
   const pub = toPublicUrl(cleanRaw);
   if (pub && pub.startsWith('/generated/')) {
-    const resolved = path.resolve(ROOT_DIR, pub.slice(1));
+    const rel = pub.slice('/generated/'.length);
+    const resolved = path.resolve(GENERATED_DIR, rel);
     if (resolved.startsWith(path.resolve(GENERATED_DIR))) {
       return resolved;
     }
@@ -482,8 +486,10 @@ async function compressVideo(inputPath: string, outputPath: string): Promise<voi
     '-y',
     '-i',
     inputPath,
+    '-threads',
+    '2',
     '-vf',
-    "scale='min(1280,iw)':-2,setsar=1",
+    "scale='min(960,iw)':-2,setsar=1",
     '-c:v',
     'libx264',
     '-profile:v',
@@ -1073,7 +1079,25 @@ async function runPass2FrameCheckWithGemini(
 
 async function ensureDemoGuideAssets() {
   try {
-    const guide = await readGuide(DEMO_GUIDE_ID);
+    let guide = await readGuide(DEMO_GUIDE_ID);
+    if (!guide) {
+      const repoDemoJson = path.join(
+        DEFAULT_GENERATED_DIR,
+        'guides',
+        DEMO_GUIDE_ID,
+        'guide.json'
+      );
+      const targetDemoDir = path.join(GUIDES_DIR, DEMO_GUIDE_ID);
+      const targetDemoJson = path.join(targetDemoDir, 'guide.json');
+      try {
+        await fs.access(repoDemoJson);
+        await fs.mkdir(targetDemoDir, { recursive: true });
+        await fs.copyFile(repoDemoJson, targetDemoJson);
+        guide = await readGuide(DEMO_GUIDE_ID);
+      } catch {
+        return;
+      }
+    }
     if (!guide) return;
     await fs.access(DEMO_SOURCE_VIDEO);
     const demoDir = path.join(GUIDES_DIR, DEMO_GUIDE_ID);
@@ -2102,6 +2126,7 @@ async function startServer() {
   let viteServer: ViteDevServer | null = null;
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     viteServer = await createViteServer({
       server: {
         middlewareMode: true,

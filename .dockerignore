@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+.env.*
+!.env.example
+.venv
+__pycache__
+*.pyc
+generated/*
+!generated/guides/
+generated/guides/*
+!generated/guides/guide-b422456ecf406c79/
+generated/guides/guide-b422456ecf406c79/*
+!generated/guides/guide-b422456ecf406c79/guide.json
